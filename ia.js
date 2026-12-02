@@ -48,48 +48,41 @@ const CONFIANZA_MINIMA = 0.8;
 const RESENAS_DE_EJEMPLO = true;
 
 const resenas = {
-  // 1 = Torta de chocolate
+  // 1 = Cookie de Arándanos
   1: [
-    { autor: "Valentina G.", estrellas: 5, texto: "La mejor torta de chocolate de Santa Fe. Húmeda, intensa y el ganache es un sueño." },
-    { autor: "Joaquín L.", estrellas: 5, texto: "La pedí para el cumple de mi vieja y no quedó ni una miga. Ya encargué otra." },
-    { autor: "Carla B.", estrellas: 4, texto: "Riquísima y súper bien presentada. Para mi gusto, un poquito dulce, pero la volvería a pedir." }
+    { autor: "Valentina G.", estrellas: 5, texto: "Crujiente por fuera y suave por dentro, con arándanos dulces en cada bocado. ¡Imposible comer solo una!” },
+    { autor: "Joaquín L.", estrellas: 5, texto: "La combinación perfecta entre una cookie casera y el toque frutal de los arándanos. Excelente." },
   ],
-  // 2 = Cheesecake frutos rojos
+  // 2 = Macarons
   2: [
-    { autor: "Lucía F.", estrellas: 5, texto: "Cremoso, con la base crocante justa y unos frutos rojos que levantan todo. Espectacular." },
-    { autor: "Martín A.", estrellas: 5, texto: "El mejor cheesecake que comí fuera de casa. Ni muy dulce ni muy ácido: perfecto." }
+    { autor: "Lucía F.", estrellas: 5, texto: "Delicados, con una textura suave y un relleno que se deshace en la boca. Un capricho hermoso." },
+    { autor: "Martín A.", estrellas: 5, texto: "Muy bien logrados: crocantes por fuera, cremosos por dentro y con sabores muy ricos." }
   ],
-  // 3 = Lemon pie
+  // 3 = Porcion de Torta
   3: [
-    { autor: "Sofía P.", estrellas: 5, texto: "El merengue es una nube y la crema de limón tiene el punto justo de acidez." },
-    { autor: "Diego C.", estrellas: 4, texto: "Fresco y riquísimo, ideal para después de un asado." }
+    { autor: "Sofía P.", estrellas: 5, texto: "Porción generosa, fresca y con un sabor casero espectacular. Ideal para acompañar un café." },
+    { autor: "Diego C.", estrellas: 4, texto: "La torta estaba húmeda y deliciosa; se nota la calidad de los ingredientes. Volvería a pedirla." }
   ],
-  // 4 = Medialunas
+  // 4 = Tostado Clasico
   4: [
-    { autor: "Tomás R.", estrellas: 5, texto: "Medialunas como las de antes: doraditas, con almíbar y bien de manteca." },
-    { autor: "Mariana S.", estrellas: 5, texto: "Llegaron calentitas a casa. El desayuno del domingo ya tiene dueño." },
-    { autor: "Nicolás P.", estrellas: 5, texto: "Esponjosas por dentro y crocantes por fuera. Impecables." }
+    { autor: "Tomás R.", estrellas: 5, texto: "Pan crocante, bien tostado y con un relleno abundante. Un clásico que nunca falla." },
+    { autor: "Mariana S.", estrellas: 5, texto: "Simple, rico y perfecto para cualquier momento del día. Muy buena relación sabor-porción." },
   ],
-  // 5 = Sándwiches de miga
+  // 5 = Café con Leche
   5: [
-    { autor: "Martín R.", estrellas: 5, texto: "Los pedimos para un cumple y desaparecieron en minutos. Bien rellenos y con pan fresquito." },
-    { autor: "Paula V.", estrellas: 5, texto: "Súper prolijos y abundantes. Ya son infaltables en todos nuestros festejos." }
+    { autor: "Martín R.", estrellas: 5, texto: "Café suave, cremoso y bien equilibrado. El acompañamiento ideal para la merienda." },
+    { autor: "Paula V.", estrellas: 5, texto: "Riquísimo y bien servido: el café se nota de buena calidad y la leche está en su punto." }
   ],
-  // 6 = Pizzetas
+  // 6 = Té e Infusiones
   6: [
-    { autor: "Gonzalo T.", estrellas: 5, texto: "Masa esponjosa y bien cargadas de queso. Los chicos las aman." },
-    { autor: "Romina L.", estrellas: 4, texto: "Riquísimas y llegaron calentitas. Las voy a pedir de nuevo." }
+    { autor: "Gonzalo T.", estrellas: 5, texto: "Buena variedad y una infusión aromática, perfecta para relajarse. Muy recomendable." },
+    { autor: "Romina L.", estrellas: 4, texto: "El té llegó bien caliente y con un sabor intenso y agradable. Una opción excelente para acompañar algo dulce." }
   ],
-  // 7 = Café con leche
+  // 7 = Capuchino
   7: [
-    { autor: "Florencia D.", estrellas: 5, texto: "Cremoso, bien caliente y con una espuma perfecta. Mi café de todas las mañanas." },
-    { autor: "Agustín M.", estrellas: 4, texto: "Muy rico y la taza es enorme. Ideal para acompañar las medialunas." }
+    { autor: "Florencia D.", estrellas: 5, texto: "Espuma cremosa, café intenso y un equilibrio perfecto. Uno de los mejores capuchinos que probé." },
+    { autor: "Agustín M.", estrellas: 4, texto: "Rico, bien presentado y con ese toque justo de canela. Ideal para empezar el día." }
   ],
-  // 8 = Limonada con menta
-  8: [
-    { autor: "Camila N.", estrellas: 5, texto: "Súper fresca y natural, con la menta justa. Ideal para los días de calor santafesino." },
-    { autor: "Bruno E.", estrellas: 5, texto: "Nada que ver con las de botella. Se nota que es casera." }
-  ]
 };
 
 
