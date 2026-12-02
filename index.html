@@ -6,7 +6,12 @@
   <meta name="theme-color" content="#fffaf0">
   <title>AgáPē · Coffee, Soul, Silence</title>
   <link rel="stylesheet" href="estilos.css">
-  <script src="script.js" defer></script>
+  <!-- Librerías de TensorFlow.js y Teachable Machine -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.3/dist/teachablemachine-image.min.js"></script>
+<script src="script.js"></script>
+<!-- ia.js va DESPUÉS de script.js porque usa sus funciones -->
+<script src="ia.js"></script>
 </head>
 <body>
   <a class="skip btn" href="#inicio">Saltar al contenido</a>
