@@ -24,13 +24,12 @@ const URL_MODELO = "https://teachablemachine.withgoogle.com/models/WC6RPZcOF/";
    - null significa "no es un producto" (por ejemplo, la clase "Nada" o "Fondo"). */
 const clasesIA = {
   "Cookie": 1,
-  "Cheesecake frutos rojos": 2,
-  "Lemon pie": 3,
-  "Medialuna": 4,
-  "Sandwiches de Miga ": 5,
-  "Pizzetas": 6,
-  "Cafe": 7,
-  "Limonada con menta": 8,
+  "Macarons": 2,
+  "Porcion de Tarta": 3,
+  "Tostado Clásico": 4,
+  "Café con Leche ": 5,
+  "Té": 6,
+  "Capuchino": 7,
   "Nada": null
 };
 
