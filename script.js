@@ -21,14 +21,13 @@ const FOOD_ICONS = [
 const photoNames = ["Pastelería con arándanos", "Tostados artesanales", "Selección de infusiones", "Macarons", "Café con leche"];
 
 const products = [
-  { id: 1, nombre: "Dulce de arándanos", precio: 3200, descripcion: "Una pausa dulce con arándanos y una textura delicada.", categoria: "tortas", imagen: FOOD_ICONS[0] },
+  { id: 1, nombre: "Cookie de arándanos", precio: 3200, descripcion: "Una pausa dulce con arándanos y una textura delicada.", categoria: "tortas", imagen: FOOD_ICONS[0] },
   { id: 2, nombre: "Macarons", precio: 1800, descripcion: "Una unidad de estas pequeñas delicias para acompañar tu café.", categoria: "tortas", imagen: FOOD_ICONS[1] },
   { id: 3, nombre: "Porción de torta de la casa", precio: 4500, descripcion: "Porción del día. Consultá los sabores disponibles.", categoria: "tortas", imagen: FOOD_ICONS[2] },
   { id: 4, nombre: "Tostado clásico", precio: 5200, descripcion: "Pan tostado con jamón y queso, dorado y calentito.", categoria: "salados", imagen: FOOD_ICONS[3] },
-  { id: 5, nombre: "Medio tostado", precio: 2900, descripcion: "Una porción más pequeña de nuestro tostado clásico.", categoria: "salados", imagen: FOOD_ICONS[4] },
-  { id: 6, nombre: "Café con leche", precio: 2800, descripcion: "Café y leche espumada para disfrutar sin apuro.", categoria: "bebidas", imagen: FOOD_ICONS[5] },
-  { id: 7, nombre: "Té e infusiones", precio: 2400, descripcion: "Una taza de calma. Consultá nuestra selección.", categoria: "bebidas", imagen: FOOD_ICONS[6] },
-  { id: 8, nombre: "Capuchino", precio: 3300, descripcion: "Café, leche y una capa suave de espuma.", categoria: "bebidas", imagen: FOOD_ICONS[7] }
+  { id: 5, nombre: "Café con leche", precio: 2800, descripcion: "Café y leche espumada para disfrutar sin apuro.", categoria: "bebidas", imagen: FOOD_ICONS[4] },
+  { id: 6, nombre: "Té e infusiones", precio: 2400, descripcion: "Una taza de calma. Consultá nuestra selección.", categoria: "bebidas", imagen: FOOD_ICONS[5] },
+  { id: 7, nombre: "Capuchino", precio: 3300, descripcion: "Café, leche y una capa suave de espuma.", categoria: "bebidas", imagen: FOOD_ICONS[6] }
 ];
 
 const testimonials = [
