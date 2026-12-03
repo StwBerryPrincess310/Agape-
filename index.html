@@ -142,6 +142,15 @@
           <div id="cart-totals" class="totals" aria-live="polite"></div>
           <div class="cart-actions">
             <button type="button" class="btn" id="whatsapp">Pedir por WhatsApp ↗</button>
+            <script>
+  const WHATSAPP_NUMBER = "5491123456789"; // sin +, espacios ni guiones
+  const mensaje = "Hola, quiero hacer un pedido";
+
+  document.getElementById("whatsapp").addEventListener("click", () => {
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, "_blank");
+  });
+</script>
             <button type="button" class="btn secondary" id="clear-cart">Vaciar carrito</button>
           </div>
         </article>
