@@ -5,13 +5,26 @@ const CONFIG = {
 };
 
 const FOODICONS = [
-  "🍪",
-  "🍬",
-  "🍰",
-  "🥪",
-  "☕",
-  "🍵",
-  "☕"
+  // Cookie de arándanos
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23f6e3b4'/%3E%3Crect x='1' y='1' width='6' height='6' fill='%23c98a4b'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%234b2e83'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%234b2e83'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%234b2e83'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%234b2e83'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%23a05a2c'/%3E%3C/svg%3E",
+
+  // Macarons
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23fff3e0'/%3E%3Crect x='1' y='1' width='6' height='2' fill='%23f48fb1'/%3E%3Crect x='1' y='3' width='6' height='1' fill='%23fff8e1'/%3E%3Crect x='1' y='4' width='6' height='2' fill='%23f48fb1'/%3E%3Crect x='2' y='6' width='4' height='1' fill='%23ec407a'/%3E%3C/svg%3E",
+
+  // Porción de torta
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23fff3e0'/%3E%3Crect x='1' y='2' width='6' height='4' fill='%238d5524'/%3E%3Crect x='1' y='2' width='6' height='1' fill='%23f8bbd0'/%3E%3Crect x='1' y='5' width='6' height='1' fill='%23f8bbd0'/%3E%3Crect x='3' y='1' width='2' height='1' fill='%23e91e63'/%3E%3C/svg%3E",
+
+  // Tostado clásico
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23fff3e0'/%3E%3Crect x='1' y='2' width='6' height='4' fill='%23d7a86e'/%3E%3Crect x='2' y='3' width='4' height='2' fill='%23fff8e1'/%3E%3Crect x='2' y='3' width='4' height='1' fill='%23ffb74d'/%3E%3Crect x='2' y='4' width='4' height='1' fill='%23ef9a9a'/%3E%3C/svg%3E",
+
+  // Café con leche
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23fff3e0'/%3E%3Crect x='2' y='2' width='4' height='4' fill='%236d4c41'/%3E%3Crect x='2' y='2' width='4' height='1' fill='%23f5e6c8'/%3E%3Crect x='6' y='3' width='1' height='2' fill='%236d4c41'/%3E%3Crect x='1' y='6' width='6' height='1' fill='%238d6e63'/%3E%3C/svg%3E",
+
+  // Té e infusiones
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23fff3e0'/%3E%3Crect x='2' y='2' width='4' height='4' fill='%23ffffff'/%3E%3Crect x='2' y='3' width='4' height='3' fill='%23a5d6a7'/%3E%3Crect x='6' y='3' width='1' height='2' fill='%23ffffff'/%3E%3Crect x='3' y='1' width='2' height='1' fill='%2381c784'/%3E%3Crect x='1' y='6' width='6' height='1' fill='%2381c784'/%3E%3C/svg%3E",
+
+  // Capuchino
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23fff3e0'/%3E%3Crect x='2' y='2' width='4' height='4' fill='%236d4c41'/%3E%3Crect x='2' y='2' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='3' width='2' height='1' fill='%23d7ccc8'/%3E%3Crect x='6' y='3' width='1' height='2' fill='%236d4c41'/%3E%3Crect x='1' y='6' width='6' height='1' fill='%238d6e63'/%3E%3C/svg%3E"
 ];
 
 const products = [
@@ -316,7 +329,9 @@ function renderProducts() {
     article.className = "product";
 
     article.innerHTML = `
-      <div class="product-image">${product.imagen}</div>
+      <div class="product-image">
+  <img src="${product.imagen}" alt="${product.nombre} en pixel art" loading="lazy">
+</div>
       <div class="product-body">
         <span class="pill">${product.categoria === "tortas" ? "Dulces" : product.categoria}</span>
         <h3>${product.nombre}</h3>
