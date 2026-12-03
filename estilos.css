@@ -367,8 +367,8 @@ textarea {
   flex-direction: column;
 }
 .product>img {
-  width: 100%;
-  height: 215px;
+  width: 180%;
+  height: 240px;
   object-fit: contain;
   image-rendering: pixelated;
   background: #fff3dc;
