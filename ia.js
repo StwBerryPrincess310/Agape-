@@ -217,7 +217,7 @@ function mostrarResultado(predicciones) {
   iaResultado.innerHTML =
     '<div class="ia-tarjeta">' +
       '<div class="emoji">' +
-        '<img src="' + producto.imagen + '" alt="' + producto.nombre + '" width="70">' +
+        '<img src="' + producto.imagen + '" alt="' + producto.nombre + '" width="90" style="image-rendering: pixelated;">' +
       "</div>" +
       "<div>" +
         '<p class="ia-etiqueta">Detectamos</p>' +
