@@ -397,11 +397,12 @@ const PIXEL_ICONS = [
   ]
 ];
 
-function crearIconoPixel(grid) {
+function crearIconoPixel(grid, escala = 4) {
   const canvas = document.createElement("canvas");
-  canvas.width = 48;
-  canvas.height = 48;
+  canvas.width = 48 * escala;
+  canvas.height = 48 * escala;
   const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
   grid.forEach((row, y) => {
     [...row].forEach((key, x) => {
       ctx.fillStyle = PIXEL_PALETTE[key];
@@ -411,7 +412,7 @@ function crearIconoPixel(grid) {
   return canvas.toDataURL("image/png");
 }
 
-const FOOD_ICONS = PIXEL_ICONS.map(crearIconoPixel);
+const FOOD_ICONS = PIXEL_ICONS.map(grid => crearIconoPixel(grid, 4));
 const products = [
   {
     id: 1,
