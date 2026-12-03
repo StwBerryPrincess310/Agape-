@@ -397,22 +397,50 @@ const PIXEL_ICONS = [
   ]
 ];
 
-function crearIconoPixel(grid, escala = 4) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 48 * escala;
-  canvas.height = 48 * escala;
-  const ctx = canvas.getContext("2d");
-  ctx.imageSmoothingEnabled = false;
+function crearIconoPixel(grid, escala = 8) {
+  const FONDO = "A";
+
+  // 1) Buscar el rectángulo donde está el dibujo (todo lo que no es fondo)
+  let minX = Infinity, minY = Infinity, maxX = -1, maxY = -1;
   grid.forEach((row, y) => {
     [...row].forEach((key, x) => {
-      ctx.fillStyle = PIXEL_PALETTE[key];
-      ctx.fillRect(x, y, 1, 1);
+      if (key !== FONDO) {
+        minX = Math.min(minX, x);
+        maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y);
+        maxY = Math.max(maxY, y);
+      }
     });
   });
+
+  // 2) Hacerlo cuadrado (con 1 píxel de margen) para que llene la caja
+  const ancho = maxX - minX + 1;
+  const alto = maxY - minY + 1;
+  const lado = Math.max(ancho, alto) + 2;
+  const offsetX = Math.floor((lado - ancho) / 2) - minX;
+  const offsetY = Math.floor((lado - alto) / 2) - minY;
+
+  // 3) Dibujar cada píxel agrandado según la escala
+  const canvas = document.createElement("canvas");
+  canvas.width = lado * escala;
+  canvas.height = lado * escala;
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = PIXEL_PALETTE[FONDO];
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  grid.forEach((row, y) => {
+    [...row].forEach((key, x) => {
+      if (key === FONDO) return;
+      ctx.fillStyle = PIXEL_PALETTE[key];
+      ctx.fillRect((x + offsetX) * escala, (y + offsetY) * escala, escala, escala);
+    });
+  });
+
   return canvas.toDataURL("image/png");
 }
 
-const FOOD_ICONS = PIXEL_ICONS.map(grid => crearIconoPixel(grid, 4));
+const FOOD_ICONS = PIXEL_ICONS.map(grid => crearIconoPixel(grid, 8));
 const products = [
   {
     id: 1,
@@ -782,6 +810,65 @@ function notify(message) {
     toast.hidden = true;
   }, 3500);
 }
+
+/* ===== MODO CLARO / OSCURO ===== */
+const themeToggle = document.getElementById("theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+function setTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "Activar modo claro" : "Activar modo oscuro");
+  themeToggle.textContent = dark ? "☀" : "☾";
+  if (themeMeta) themeMeta.content = dark ? "#14232c" : "#fffaf0";
+}
+
+function loadTheme() {
+  try {
+    const saved = localStorage.getItem("agape-theme");
+    if (saved) return saved === "dark";
+  } catch (error) {
+    // Si no hay localStorage, seguimos sin guardar
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+setTheme(loadTheme());
+
+themeToggle.addEventListener("click", () => {
+  const dark = !document.body.classList.contains("dark");
+  setTheme(dark);
+  try {
+    localStorage.setItem("agape-theme", dark ? "dark" : "light");
+  } catch (error) {
+    console.warn("No se pudo guardar el tema.", error);
+  }
+});
+
+/* ===== MENÚ HAMBURGUESA (celular) ===== */
+const menuButton = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+function closeMenu() {
+  navLinks.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Abrir menú");
+}
+
+menuButton.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+});
+navLinks.addEventListener("click", (event) => {
+  if (event.target.closest("a")) closeMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMenu();
+});
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 760) closeMenu();
+});
 
 const year = document.getElementById("year");
 year.textContent = new Date().getFullYear();
