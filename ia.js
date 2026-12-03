@@ -1,6 +1,6 @@
 /* NIVEL 5: INTELIGENCIA ARTIFICIAL (Teachable Machine) */
 
-const URL_MODELO = "";
+const URL_MODELO = "https://teachablemachine.withgoogle.com/models/WC6RPZcOF/";
 
 /* IMPORTANTE:
    Los nombres de la izquierda deben ser EXACTAMENTE iguales
